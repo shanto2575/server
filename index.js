@@ -29,37 +29,37 @@ const client = new MongoClient(uri, {
   },
 });
 
-// const JWKS = createRemoteJWKSet(new URL(`${process.env.CLIENT_URL}/api/auth/jwks`))
+const JWKS = createRemoteJWKSet(new URL(`${process.env.CLIENT_URL}/api/auth/jwks`))
 
-// const verifyToken = async (req, res, next) => {
-//   const authHeader = req.headers.authorization;
-//   // console.log(authHeader)
-//   if (!authHeader) {
-//     return res.status(401).json({ message: 'Unauthorized' })
-//   }
-//   const token = authHeader.split(' ')[1]
-//   // console.log(token)
-//   if (!token) {
-//     return res.status(401).json({ message: 'Unauthorized' })
-//   }
-//   try {
-//     const { payload } = await jwtVerify(token, JWKS)
-//     req.user = payload;
-//     // console.log(payload)
-//     next()
-//   } catch (error) {
-//     console.log(error)
-//     return res.status(401).json({ message: 'Unauthorized' })
-//   }
-// }
-// const sellerVerify = async (req, res, next) => {
-//   const user = req.user;
-//   // console.log('seller verify',user)
-//   if (user.role !== 'seller' || user.plan !== 'pro') {
-//     return res.status(403).json({ msg: forbidden })
-//   }
-//   next()
-// }
+const verifyToken = async (req, res, next) => {
+  const authHeader = req.headers.authorization;
+  // console.log(authHeader)
+  if (!authHeader) {
+    return res.status(401).json({ message: 'Unauthorized' })
+  }
+  const token = authHeader.split(' ')[1]
+  // console.log(token)
+  if (!token) {
+    return res.status(401).json({ message: 'Unauthorized' })
+  }
+  try {
+    const { payload } = await jwtVerify(token, JWKS)
+    req.user = payload;
+    // console.log(payload)
+    next()
+  } catch (error) {
+    console.log(error)
+    return res.status(401).json({ message: 'Unauthorized' })
+  }
+}
+const sellerVerify = async (req, res, next) => {
+  const user = req.user;
+  // console.log('seller verify',user)
+  if (user.role !== 'seller' || user.plan !== 'pro') {
+    return res.status(403).json({ msg: forbidden })
+  }
+  next()
+}
 
 async function run() {
   try {
