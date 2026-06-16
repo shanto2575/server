@@ -61,64 +61,64 @@ const client = new MongoClient(uri, {
 //   next()
 // }
 
-// async function run() {
-//   try {
-//     await client.connect();
-//     const db = client.db("client");
-//     const subscriptionCollection = db.collection('subscription')
-//     const userCollection = db.collection('user')
-//     const productsCollection = db.collection('products')
+async function run() {
+  try {
+    await client.connect();
+    const db = client.db("client");
+    const subscriptionCollection = db.collection('subscription')
+    const userCollection = db.collection('user')
+    const productsCollection = db.collection('products')
 
 
-//     app.post('/subscription', async (req, res) => {
-//       const { sessionId, userId, priceId } = req.body;
-//       const isExist = await subscriptionCollection.findOne({ sessionId })
-//       if (isExist) {
-//         return res.json({ msg: 'already Exist!' })
-//       }
-//       await subscriptionCollection.insertOne(
-//         {
-//           sessionId,
-//           priceId,
-//           userId,
-//           paidAt: new Date()
-//         }
-//       )
-//       await userCollection.updateOne(
-//         { _id: new ObjectId(userId) },
-//         {
-//           $set: {
-//             plan: 'pro'
-//           }
-//         }
-//       );
-//       res.json({ message: 'payments Successful' })
-//     })
+    app.post('/subscription', async (req, res) => {
+      const { sessionId, userId, priceId } = req.body;
+      const isExist = await subscriptionCollection.findOne({ sessionId })
+      if (isExist) {
+        return res.json({ msg: 'already Exist!' })
+      }
+      await subscriptionCollection.insertOne(
+        {
+          sessionId,
+          priceId,
+          userId,
+          paidAt: new Date()
+        }
+      )
+      await userCollection.updateOne(
+        { _id: new ObjectId(userId) },
+        {
+          $set: {
+            plan: 'pro'
+          }
+        }
+      );
+      res.json({ message: 'payments Successful' })
+    })
 
-//     //.......products........
+    // //.......products........
 
-//     app.get('/seller/products',async(req,res)=>{
-//       const result=await productsCollection.find().toArray()
-//       res.json(result)
-//     })
+    // app.get('/seller/products',async(req,res)=>{
+    //   const result=await productsCollection.find().toArray()
+    //   res.json(result)
+    // })
 
-//     app.post('/seller/products', verifyToken, sellerVerify, async (req, res) => {
-//       const data = req.body;
-//       const result = await productsCollection.insertOne({ ...data, userId: req.user.id })
-//       res.send(result)
-//     })
+    // app.post('/seller/products', verifyToken, sellerVerify, async (req, res) => {
+    //   const data = req.body;
+    //   const result = await productsCollection.insertOne({ ...data, userId: req.user.id })
+    //   res.send(result)
+    // })
 
 
 
-//     await client.db("admin").command({ ping: 1 });
-//     console.log(
-//       "Pinged your deployment. You successfully connected to MongoDB!",
-//     );
-//   } finally {
-//     // Ensures that the client will close when you finish/error
-//     // await client.close();
-//   }
-// }
+    await client.db("admin").command({ ping: 1 });
+    console.log(
+      "Pinged your deployment. You successfully connected to MongoDB!",
+    );
+  } finally {
+    // Ensures that the client will close when you finish/error
+    // await client.close();
+  }
+}
 run().catch(console.dir);
 
 app.get("/", (req, res) => {
